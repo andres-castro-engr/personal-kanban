@@ -24,9 +24,11 @@ export function getHtmlForWebview(webview: vscode.Webview, extensionUri: vscode.
   // 3. Replace placeholders in the HTML
   htmlContent = htmlContent.replace(/\${cspSource}/g, webview.cspSource);
   htmlContent = htmlContent.replace(/\${stylesUri}/g, stylesUri.toString());
+  // VS Code display language (e.g. 'en', 'fr', 'pt-br'), read by i18n.js
+  htmlContent = htmlContent.replace(/\${lang}/g, vscode.env.language.replace(/[^a-zA-Z-]/g, ''));
 
   // Generate <script> tags for multiple webview files
-  const scriptFiles = ['cards.js', 'columns.js', 'tags.js', 'core.js', 'modals.js', 'main.js', 'menu.js', 'dragdrop.js', 'events.js'];
+  const scriptFiles = ['i18n.js', 'cards.js', 'columns.js', 'tags.js', 'core.js', 'modals.js', 'main.js', 'menu.js', 'dragdrop.js', 'events.js'];
   const scriptTags = scriptFiles
     .map((f) => {
       let filePath = path.join(extensionUri.fsPath, 'out', 'webview', f);

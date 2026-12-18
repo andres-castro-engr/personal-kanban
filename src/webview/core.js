@@ -36,11 +36,59 @@
 
     boardEl.innerHTML = '';
 
+    if (!board.columns || board.columns.length === 0) {
+      boardEl.appendChild(createEmptyState());
+      return;
+    }
+
     (board.columns || []).forEach((col, colIdx) => {
       if (window.Kanban && typeof window.Kanban.createColumnElement === 'function') {
         boardEl.appendChild(window.Kanban.createColumnElement(col, colIdx, board.tags));
       }
     });
+  }
+
+  // Shown when the file has no column: offer the standard template and explain
+  // that columns are managed in the Markdown file
+  function createEmptyState() {
+    const t = window.I18n ? window.I18n.t : (k) => k;
+
+    const panel = document.createElement('div');
+    panel.className = 'empty-state';
+
+    const title = document.createElement('h2');
+    title.textContent = t('emptyTitle');
+
+    const text = document.createElement('p');
+    text.textContent = t('emptyText');
+
+    const createBtn = document.createElement('button');
+    createBtn.id = 'btnCreateFromTemplate';
+    createBtn.textContent = t('emptyCreate');
+    createBtn.addEventListener('click', () => {
+      createBtn.disabled = true;
+      vscode.postMessage({ type: 'CREATE_FROM_TEMPLATE' });
+    });
+
+    const note = document.createElement('p');
+    note.className = 'empty-state-note';
+    if (window.I18n) window.I18n.appendRichText(note, t('emptyColumnsNote'));
+    else note.textContent = t('emptyColumnsNote');
+
+    const openTextBtn = document.createElement('button');
+    openTextBtn.id = 'btnOpenAsText';
+    openTextBtn.className = 'secondary';
+    openTextBtn.textContent = t('emptyOpenText');
+    openTextBtn.addEventListener('click', () => {
+      vscode.postMessage({ type: 'OPEN_AS_TEXT' });
+    });
+
+    panel.appendChild(title);
+    panel.appendChild(text);
+    panel.appendChild(createBtn);
+    panel.appendChild(note);
+    panel.appendChild(openTextBtn);
+    return panel;
   }
 
   // Called once all scripts are loaded: show the remembered board right away,

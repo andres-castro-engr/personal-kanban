@@ -2,6 +2,7 @@ import * as vscode from 'vscode';
 import { parseMarkdownToBoard } from './parsers/parseMarkdownToBoard';
 import { parseBoardToMarkdown } from './parsers/parseBoardToMarkdown';
 import { getHtmlForWebview } from './webview/getHtmlForWebview';
+import { applyTemplate } from './template';
 
 export class KanbanEditorProvider implements vscode.CustomTextEditorProvider {
   public static register(context: vscode.ExtensionContext): vscode.Disposable {
@@ -47,6 +48,20 @@ export class KanbanEditorProvider implements vscode.CustomTextEditorProvider {
           await this.updateDocument(document, markdownContent);
           return;
         }
+        // Empty board: fill the file with the Backlog / Todo / Doing / Done template
+        case 'CREATE_FROM_TEMPLATE': {
+          const current = parseMarkdownToBoard(document.getText());
+          if (current.columns.length > 0) {
+            updateWebview();
+            return;
+          }
+          await this.updateDocument(document, parseBoardToMarkdown(applyTemplate(current)));
+          return;
+        }
+        // Columns are managed in the Markdown: open the file in the text editor
+        case 'OPEN_AS_TEXT':
+          await vscode.commands.executeCommand('vscode.openWith', document.uri, 'default');
+          return;
       }
     });
 

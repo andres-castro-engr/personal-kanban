@@ -469,3 +469,50 @@ button.menu-btn.open {
   background: var(--vscode-menu-separatorBackground, rgba(255, 255, 255, 0.12));
 }
 
+
+/* --- EMPTY BOARD --- */
+.empty-state {
+  margin: auto;
+  max-width: 460px;
+  padding: 28px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+}
+
+.empty-state h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.empty-state p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #cbd5e1;
+}
+
+.empty-state .empty-state-note {
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  color: #94a3b8;
+}
+
+.empty-state code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  font-family: var(--vscode-editor-font-family, monospace);
+  color: #e2e8f0;
+}
+
+.empty-state button:disabled {
+  opacity: 0.6;
+  cursor: default;
+  transform: none;
+}

@@ -4,6 +4,15 @@ All notable changes to the "personal-kanban-md" extension will be documented in 
 
 Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this file.
 
+## [1.2.0] - 2026-12-18
+
+### Added
+
+- Empty board screen: create the board from the Backlog / Todo / Doing / Done template (`src/template.ts`),
+  with a note that columns are managed in the Markdown file and a button to open it as text.
+- Translations for the webview, following the VS Code display language (`src/webview/i18n.js`):
+  English, French, Spanish, German. Falls back to English.
+
 ## [1.1.0] - 2026-12-18
 
 Fork of [andres-castro-engr/personal-kanban](https://github.com/andres-castro-engr/personal-kanban).

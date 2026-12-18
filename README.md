@@ -9,8 +9,10 @@
 > changed and why.
 
 <p align="center">
-  <img src="assets/demo.gif" alt="Personal Kanban demo (original interface)" width="640" />
+  <img src="assets/demo.gif" alt="Personal Kanban demo: create a board from the template, add and tag cards, move them across columns" width="960" />
 </p>
+
+<p align="center"><a href="assets/demo.mp4">Watch the demo as a video (MP4)</a></p>
 
 Transform any `.kanban.md` file into an interactive, visual Kanban board directly inside Visual Studio Code. All your data stays in standard Markdown format, making it completely compatible with version control systems like Git.
 
@@ -24,13 +26,16 @@ Transform any `.kanban.md` file into an interactive, visual Kanban board directl
 - **Tags**: Global tag management system with custom names and colors.
 - **Compact UI**: Every card and column action sits in a single ☰ menu, so the board shows only your tasks.
 - **Saved as you go**: Every change made on the board is written to the Markdown file and saved to disk immediately.
+- **Ready-made template**: An empty file offers to create a Backlog / Todo / Doing / Done board in one click.
+- **Localized**: Messages follow the VS Code display language (English, French, Spanish, German).
 
 ---
 
 ## 🚀 Quick Start
 
 1. Create or open any file with the `.kanban.md` extension in your workspace.
-2. VS Code will automatically launch the interactive Kanban board view.
+2. VS Code will automatically launch the interactive Kanban board view. If the file is empty, click
+   **Create the board** to start from the Backlog / Todo / Doing / Done template.
 3. Start organizing your tasks! Use **+ Add a card** at the bottom of a column, and the **☰** button on a card or column for every other action.
 
 The column ☰ menu also holds the board-wide settings: **Manage board tags** and **Board color**.
@@ -108,6 +113,25 @@ life, and the "+ New column" button took as much room as a column. Columns are a
 **Why.** A date field on every card added a large control to each card for a feature this board does
 not use. Due dates already stored in a file are not deleted: they stay in the Markdown and are
 written back unchanged, they are just no longer shown.
+
+### Added: template for empty boards
+
+**Why.** A new `.kanban.md` file opened on a blank page with no way to start: since columns are not
+added from the board, the user had to know the Markdown syntax before doing anything. An empty board
+now shows a short screen that:
+
+- offers to create the board from the standard template (📥 Backlog, 📝 Todo, 🚧 Doing, ✅ Done),
+  keeping any tags or board color already in the file;
+- explains that columns are managed by hand in the file (one `## Title` line per column);
+- opens the file in the text editor in one click.
+
+### Added: translations
+
+**Why.** The messages of the empty-board screen are the first thing a user reads, so they should be in
+the user's language. The webview reads the VS Code display language (`vscode.env.language`) and picks
+the matching messages in `src/webview/i18n.js`, falling back to English. English, French, Spanish and
+German are included; adding a language means adding one entry to that file. The rest of the interface
+is still in English for now.
 
 ### Changed: card and column actions in a ☰ menu
 

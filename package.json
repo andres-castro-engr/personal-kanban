@@ -1,18 +1,19 @@
 {
   "name": "personal-kanban-md",
-  "displayName": "Personal Kanban MD",
-  "publisher": "andres-castro-engr",
+  "displayName": "Personal Kanban MD (fork)",
+  "publisher": "lgm42",
   "icon": "assets/icon.png",
-  "description": "A kanban board using markdown files.",
-  "version": "1.0.0",
+  "description": "A kanban board using markdown files. Fork of andres-castro-engr/personal-kanban.",
+  "version": "1.1.0",
   "icon": "assets/icon.png",
   "repository": {
     "type": "git",
-    "url": "https://github.com/andres-castro-engr/personal-kanban.git"
+    "url": "https://github.com/lgm42/personal-kanban.git"
   },
   "engines": {
     "vscode": "^1.138.0"
   },
+  "license": "MIT",
   "categories": [
     "Other"
   ],

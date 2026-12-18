@@ -6,7 +6,10 @@ import { getHtmlForWebview } from './webview/getHtmlForWebview';
 export class KanbanEditorProvider implements vscode.CustomTextEditorProvider {
   public static register(context: vscode.ExtensionContext): vscode.Disposable {
     const provider = new KanbanEditorProvider(context);
-    return vscode.window.registerCustomEditorProvider('kanbanViewer.option', provider);
+    // Keep the webview alive while its tab is hidden, so switching tabs does not reload it
+    return vscode.window.registerCustomEditorProvider('kanbanViewer.option', provider, {
+      webviewOptions: { retainContextWhenHidden: true }
+    });
   }
 
   constructor(private readonly context: vscode.ExtensionContext) {}
@@ -35,16 +38,22 @@ export class KanbanEditorProvider implements vscode.CustomTextEditorProvider {
 
     webviewPanel.webview.onDidReceiveMessage(async (message) => {
       switch (message.type) {
-        case 'SAVE_BOARD':
-          const markdownContent = parseBoardToMarkdown(message.data);
-          this.updateDocument(document, markdownContent);
+        // The webview asks for the board every time it (re)loads
+        case 'READY':
+          updateWebview();
           return;
+        case 'SAVE_BOARD': {
+          const markdownContent = parseBoardToMarkdown(message.data);
+          await this.updateDocument(document, markdownContent);
+          return;
+        }
       }
     });
 
     // Suscribirse a cambios si el archivo se edita por fuera
     const changeDocumentSubscription = vscode.workspace.onDidChangeTextDocument((e) => {
-      if (e.document.uri.toString() === document.uri.toString()) {
+      // Ignore events without content changes (save, dirty state)
+      if (e.document.uri.toString() === document.uri.toString() && e.contentChanges.length > 0) {
         updateWebview();
       }
     });
@@ -56,14 +65,21 @@ export class KanbanEditorProvider implements vscode.CustomTextEditorProvider {
     updateWebview();
   }
 
-  private updateDocument(document: vscode.TextDocument, newContent: string) {
+  private async updateDocument(document: vscode.TextDocument, newContent: string): Promise<void> {
+    if (document.getText() === newContent) {
+      return;
+    }
     const edit = new vscode.WorkspaceEdit();
     edit.replace(
       document.uri,
       new vscode.Range(0, 0, document.lineCount, 0),
       newContent
     );
-    vscode.workspace.applyEdit(edit);
+    const applied = await vscode.workspace.applyEdit(edit);
+    // Write to disk right away so board changes are never left unsaved
+    if (applied) {
+      await document.save();
+    }
   }
 }
 

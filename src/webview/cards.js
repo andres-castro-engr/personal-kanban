@@ -32,67 +32,20 @@
     titleDiv.title = 'Double click to edit text';
     titleDiv.textContent = card.title;
 
+    // Card actions live in the ☰ menu (see menu.js)
+    const menuBtn = document.createElement('button');
+    menuBtn.className = 'icon-btn menu-btn js-menu-toggle';
+    menuBtn.dataset.menu = 'card';
+    menuBtn.dataset.col = colIdx;
+    menuBtn.dataset.card = cardIdx;
+    menuBtn.title = 'Actions';
+    menuBtn.textContent = '☰';
+
     header.appendChild(titleDiv);
+    header.appendChild(menuBtn);
 
-    const footer = document.createElement('div');
-    footer.className = 'card-footer';
-
-    const controls = document.createElement('div');
-    controls.className = 'card-controls';
-
-    const dueInput = document.createElement('input');
-    dueInput.type = 'date';
-    dueInput.className = 'js-card-duedate';
-    dueInput.dataset.col = colIdx;
-    dueInput.dataset.card = cardIdx;
-    dueInput.value = card.dueDate || '';
-    dueInput.title = 'Due date';
-
-    const editBtn = document.createElement('button');
-    editBtn.className = 'icon-btn js-edit-card-title';
-    editBtn.dataset.col = colIdx;
-    editBtn.dataset.card = cardIdx;
-    editBtn.title = 'Edit text';
-    editBtn.textContent = '✏️';
-
-    const tagsBtn = document.createElement('button');
-    tagsBtn.className = 'icon-btn js-edit-tags';
-    tagsBtn.dataset.col = colIdx;
-    tagsBtn.dataset.card = cardIdx;
-    tagsBtn.title = 'Manage tags';
-    tagsBtn.textContent = '🏷️';
-
-    const colorLabel = document.createElement('label');
-    colorLabel.className = 'color-picker-wrapper';
-    colorLabel.title = 'Change card color';
-    colorLabel.textContent = '🎨';
-
-    const colorInput = document.createElement('input');
-    colorInput.type = 'color';
-    colorInput.className = 'js-card-color';
-    colorInput.dataset.col = colIdx;
-    colorInput.dataset.card = cardIdx;
-    colorInput.value = card.color || '#ffffff';
-    colorLabel.appendChild(colorInput);
-
-    const delBtn = document.createElement('button');
-    delBtn.className = 'icon-btn js-delete-card';
-    delBtn.dataset.col = colIdx;
-    delBtn.dataset.card = cardIdx;
-    delBtn.title = 'Delete card';
-    delBtn.textContent = '🗑️';
-
-    controls.appendChild(dueInput);
-    controls.appendChild(editBtn);
-    controls.appendChild(tagsBtn);
-    controls.appendChild(colorLabel);
-    controls.appendChild(delBtn);
-
-    footer.appendChild(controls);
-
-    cardEl.appendChild(tagsDiv);
+    if (tagsDiv.childElementCount > 0) cardEl.appendChild(tagsDiv);
     cardEl.appendChild(header);
-    cardEl.appendChild(footer);
 
     return cardEl;
   };

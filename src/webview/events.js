@@ -39,12 +39,6 @@
         window.Kanban.renderTagsList(document.getElementById('tagsList'), board.tags);
       }
       window.Core.render();
-    } else if (target.classList.contains('js-card-duedate')) {
-      const colIdx = parseInt(target.dataset.col, 10);
-      const cardIdx = parseInt(target.dataset.card, 10);
-      board.columns[colIdx].cards[cardIdx].dueDate = target.value;
-      window.Core.save();
-      window.Core.render();
     } else if (e.target && e.target.classList.contains('js-card-tag-checkbox')) {
       const tagId = e.target.dataset.tagid;
       if (e.target.checked) {
@@ -321,5 +315,8 @@
       editCardTitle(colIdx, cardIdx);
     }
   });
+
+  // Last script loaded: request the board from the extension
+  if (window.Core && typeof window.Core.ready === 'function') window.Core.ready();
 
 })();

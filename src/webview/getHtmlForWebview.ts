@@ -26,7 +26,7 @@ export function getHtmlForWebview(webview: vscode.Webview, extensionUri: vscode.
   htmlContent = htmlContent.replace(/\${stylesUri}/g, stylesUri.toString());
 
   // Generate <script> tags for multiple webview files
-  const scriptFiles = ['cards.js', 'columns.js', 'tags.js', 'core.js', 'modals.js', 'main.js', 'dragdrop.js', 'events.js'];
+  const scriptFiles = ['cards.js', 'columns.js', 'tags.js', 'core.js', 'modals.js', 'main.js', 'menu.js', 'dragdrop.js', 'events.js'];
   const scriptTags = scriptFiles
     .map((f) => {
       let filePath = path.join(extensionUri.fsPath, 'out', 'webview', f);

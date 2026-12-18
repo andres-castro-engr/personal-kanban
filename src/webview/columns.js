@@ -24,33 +24,15 @@
     const headerActions = document.createElement('div');
     headerActions.className = 'column-header-actions';
 
-    const editBtn = document.createElement('button');
-    editBtn.className = 'icon-btn js-edit-col-title';
-    editBtn.dataset.col = colIdx;
-    editBtn.title = 'Edit column name';
-    editBtn.textContent = '✏️';
+    // Column actions live in the ☰ menu (see menu.js)
+    const menuBtn = document.createElement('button');
+    menuBtn.className = 'icon-btn menu-btn js-menu-toggle';
+    menuBtn.dataset.menu = 'column';
+    menuBtn.dataset.col = colIdx;
+    menuBtn.title = 'Actions';
+    menuBtn.textContent = '☰';
 
-    const colorLabel = document.createElement('label');
-    colorLabel.className = 'color-picker-wrapper';
-    colorLabel.title = 'Change column color';
-    colorLabel.textContent = '🎨';
-
-    const colorInput = document.createElement('input');
-    colorInput.type = 'color';
-    colorInput.className = 'js-column-color';
-    colorInput.dataset.col = colIdx;
-    colorInput.value = col.color || '#f1f5f9';
-    colorLabel.appendChild(colorInput);
-
-    const delBtn = document.createElement('button');
-    delBtn.className = 'icon-btn js-delete-col';
-    delBtn.dataset.col = colIdx;
-    delBtn.title = 'Delete column';
-    delBtn.textContent = '🗑️';
-
-    headerActions.appendChild(editBtn);
-    headerActions.appendChild(colorLabel);
-    headerActions.appendChild(delBtn);
+    headerActions.appendChild(menuBtn);
 
     header.appendChild(titleSpan);
     header.appendChild(headerActions);

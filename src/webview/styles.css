@@ -94,7 +94,7 @@ button.icon-btn:hover {
   display: flex;
   gap: 20px;
   align-items: flex-start;
-  height: calc(100vh - 90px);
+  height: calc(100vh - 32px);
   overflow-x: auto;
   padding-bottom: 12px;
 }
@@ -393,3 +393,79 @@ input[type="date"] {
   border-left: 4px solid #3b82f6;
   background-color: rgba(59, 130, 246, 0.08);
 }
+/* --- ☰ ACTION MENU --- */
+button.menu-btn {
+  font-size: 15px;
+  line-height: 1;
+  padding: 3px 7px;
+  flex-shrink: 0;
+}
+
+.column-header button.menu-btn {
+  color: inherit;
+  opacity: 0.75;
+}
+
+button.menu-btn:hover,
+button.menu-btn.open {
+  color: inherit;
+  opacity: 1;
+  background: rgba(0, 0, 0, 0.12);
+  transform: none;
+}
+
+.card button.menu-btn {
+  color: #64748b;
+}
+
+.card button.menu-btn:hover,
+.card button.menu-btn.open {
+  color: #0f172a;
+}
+
+.action-menu {
+  position: fixed;
+  z-index: 900;
+  min-width: 190px;
+  padding: 4px;
+  background: var(--vscode-menu-background, #1e1e2e);
+  color: var(--vscode-menu-foreground, #e2e8f0);
+  border: 1px solid var(--vscode-menu-border, rgba(255, 255, 255, 0.12));
+  border-radius: 8px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+}
+
+.action-menu .menu-item {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 5px;
+  background: transparent;
+  color: inherit;
+  font-size: 13px;
+  font-weight: 400;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.action-menu .menu-item:hover {
+  background: var(--vscode-menu-selectionBackground, rgba(59, 130, 246, 0.35));
+  color: var(--vscode-menu-selectionForeground, inherit);
+  transform: none;
+}
+
+.action-menu .menu-item.danger {
+  color: #f87171;
+}
+
+.action-menu .menu-sep {
+  height: 1px;
+  margin: 4px 6px;
+  background: var(--vscode-menu-separatorBackground, rgba(255, 255, 255, 0.12));
+}
+

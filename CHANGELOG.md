@@ -15,6 +15,12 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
 
 ### Fixed / Improved
 
+- Fixed the board going blank after switching tabs. The board was sent to the webview only once, so
+  when VS Code recreated the hidden webview it showed an empty board, and any action on it overwrote
+  the file. The webview now requests the board when it loads (`READY` message) and keeps it in its
+  VS Code state, and the editor uses `retainContextWhenHidden`.
+- Board changes are now saved to disk right away, as described in the README.
+
 - Improved drag & drop behavior and persistent board state.
 - Replaced browser prompts with HTML modals for better UX and CSP compatibility.
 

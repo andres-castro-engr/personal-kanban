@@ -322,4 +322,7 @@
     }
   });
 
+  // Last script loaded: request the board from the extension
+  if (window.Core && typeof window.Core.ready === 'function') window.Core.ready();
+
 })();
